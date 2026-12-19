@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { useCart } from '@/context/cart-provider';
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { Leaf, Recycle, Globe, Star, Minus, Plus, ShoppingCart } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -18,16 +18,16 @@ const ecoIconMap = {
   'biodegradable': <Globe className="h-5 w-5 text-primary" />,
 };
 
-export default function ProductPage({ params }: { params: { id: string } }) {
+export default function ProductPage() {
+  const params = useParams<{ id: string }>();
   const [quantity, setQuantity] = useState(1);
   const { addToCart } = useCart();
   const product = products.find((p) => p.id === params.id);
+  const [activeImage, setActiveImage] = useState(product?.images[0] ?? '');
 
   if (!product) {
     notFound();
   }
-  
-  const [activeImage, setActiveImage] = useState(product.images[0]);
 
   return (
     <div className="container max-w-7xl py-8 sm:py-12 px-4">

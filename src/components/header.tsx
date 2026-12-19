@@ -54,7 +54,7 @@ export default function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <Link href="/cart">
-            <Button variant="ghost" size="icon" aria-label="Shopping Cart">
+            <Button variant="ghost" size="icon" aria-label="Shopping Cart" className="relative">
               <ShoppingCart className="h-5 w-5" />
               {cartCount > 0 && (
                 <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-xs text-accent-foreground">
